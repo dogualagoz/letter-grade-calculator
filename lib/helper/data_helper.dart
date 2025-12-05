@@ -11,10 +11,10 @@ class DataHelper {
   static double ortalamaHesapla() {
     double toplamNot = 0;
     double toplamKredi = 0;
-    tumEklenenDersler.forEach((element) {
+    for (var element in tumEklenenDersler) {
       toplamNot = toplamNot + (element.krediDegeri * element.harfDegeri);
       toplamKredi = toplamKredi + element.krediDegeri;
-    });
+    }
     return toplamNot / toplamKredi;
   }
 
@@ -50,19 +50,19 @@ class DataHelper {
 
   static List<DropdownMenuItem<double>> tumDerslerinHarfleri() {
     return _tumDerslerinHafleri()
-        .map((e) => DropdownMenuItem(child: Text(e), value: _harfiNotaCevir(e)))
+        .map((e) => DropdownMenuItem(value: _harfiNotaCevir(e), child: Text(e)))
         .toList();
   }
 
-  static List<int> _tumKrediler() {
-    return List.generate(10, (index) => index + 1).toList();
+  static List<double> _tumKrediler() {
+    return [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8];
   }
 
   static List<DropdownMenuItem<double>> tumDerslerinKredileri() {
     return _tumKrediler()
         .map(
           (e) =>
-              DropdownMenuItem(child: Text(e.toString()), value: e.toDouble()),
+              DropdownMenuItem(value: e.toDouble(), child: Text(e.toString())),
         )
         .toList();
   }

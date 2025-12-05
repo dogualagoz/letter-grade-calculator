@@ -21,7 +21,7 @@ class OrtalamaGoster extends StatelessWidget {
           style: Sabitler.ortalamaGosterBodyStyle,
         ),
         Text(
-          ortalama >= 0 ? '${ortalama.toStringAsFixed(2)}' : '0.0',
+          ortalama >= 0 ? ortalama.toStringAsFixed(2) : '0.0',
           style: Sabitler.ortalamaStyle,
         ),
         Text("Ortalama", style: Sabitler.ortalamaGosterBodyStyle),

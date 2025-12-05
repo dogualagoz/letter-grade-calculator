@@ -10,7 +10,7 @@ class DersListesi extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     List<Ders> tumDersler = DataHelper.tumEklenenDersler;
-    return tumDersler.length > 0
+    return tumDersler.isNotEmpty
         ? ListView.builder(
             itemCount: tumDersler.length,
             itemBuilder: (context, index) {

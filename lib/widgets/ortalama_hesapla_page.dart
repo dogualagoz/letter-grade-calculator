@@ -116,7 +116,7 @@ class _OrtalamaHesaplaPageState extends State<OrtalamaHesaplaPage> {
         });
       },
       validator: (s) {
-        if (s!.length <= 0) {
+        if (s!.isEmpty) {
           return 'Ders adını giriniz';
         } else {
           return null;
